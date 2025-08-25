@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Litech Education Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .swiper {
+            width: 100%;
+            height: 100%;
+        }
+        .swiper-slide {
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .teacher-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .swiper-button-next,
+        .swiper-button-prev {
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .swiper-button-next:hover,
+        .swiper-button-prev:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        .swiper-button-next:after,
+        .swiper-button-prev:after {
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-md fixed w-full top-0 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                        LI
+                    </div>
+                    <span class="ml-3 text-xl font-bold text-gray-800">LITECH Education</span>
+                </div>
+
+                <!-- Navigation Menu -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 transition-colors">Bosh sahifa</a>
+                    <a href="#teachers" class="text-gray-700 hover:text-blue-600 transition-colors">O'qituvchilar</a>
+                    <a href="#courses" class="text-gray-700 hover:text-blue-600 transition-colors">Kurslar</a>
+                    <a href="#about" class="text-gray-700 hover:text-blue-600 transition-colors">Haqimizda</a>
+                    <a href="#graduates" class="text-gray-700 hover:text-blue-600 transition-colors">Bitiruvchilar</a>
+                    <a href="#location" class="text-gray-700 hover:text-blue-600 transition-colors">Manzil</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center space-x-4">
+                    <a href="tel:+998901234567" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors flex items-center">
+                        <i class="fas fa-phone mr-2"></i>
+                        Qo'ng'iroq
+                    </a>
+                    <button onclick="openModal()" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                        Ro'yxatdan o'tish
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-20">
+        <!-- Hero Section with Swiper -->
+        <section id="home" class="relative">
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide gradient-bg text-white py-20">
+                        <div class="container mx-auto px-4">
+                            <div class="max-w-4xl mx-auto text-center">
+                                <h1 class="text-5xl md:text-6xl font-bold mb-6">Kelajagingizni Biz Bilan Qurishing</h1>
+                                <p class="text-xl mb-8">Professional o'qituvchilar va zamonaviy o'quv dasturlari bilan ta'lim oling</p>
+                                <button onclick="openModal()" class="bg-white text-blue-600 px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-100 transition-colors">
+                                    Hoziroq Boshlang
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide bg-blue-800 text-white py-20">
+                        <div class="container mx-auto px-4">
+                            <div class="max-w-4xl mx-auto text-center">
+                                <h1 class="text-5xl md:text-6xl font-bold mb-6">Sifatli Ta'lim</h1>
+                                <p class="text-xl mb-8">Eng yaxshi natijalar uchun individual yondashuv</p>
+                                <button onclick="openModal()" class="bg-white text-blue-800 px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-100 transition-colors">
+                                    Kurslarga Yoziling
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide bg-purple-700 text-white py-20">
+                        <div class="container mx-auto px-4">
+                            <div class="max-w-4xl mx-auto text-center">
+                                <h1 class="text-5xl md:text-6xl font-bold mb-6">Karyera Rivoji</h1>
+                                <p class="text-xl mb-8">Yangi kasblarni o'rganing va karyerangizni rivojlantiring</p>
+                                <button onclick="openModal()" class="bg-white text-purple-700 px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-100 transition-colors">
+                                    Batafsil Ma'lumot
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Navigation buttons -->
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </section>
+
+        <!-- Teachers Section -->
+        <section id="teachers" class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">Bizning O'qituvchilar</h2>
+                    <p class="text-xl text-gray-600">Tajribali va malakali mutaxassislar</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Teacher 1 -->
+                    <div class="teacher-card bg-white rounded-xl shadow-lg p-6 text-center transition-all duration-300">
+                        <div class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-4 border-blue-100">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/42c7c7fa-0c79-4ec7-b449-c31dae1458eb.png" alt="Professional mathematics teacher with glasses and friendly smile in classroom setting" class="w-full h-full object-cover" />
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Aziza Xasanova</h3>
+                        <p class="text-blue-600 mb-4">Matematika o'qituvchisi</p>
+                        <p class="text-gray-600">15 yillik tajriba, 1000+ bitiruvchi</p>
+                    </div>
+
+                    <!-- Teacher 2 -->
+                    <div class="teacher-card bg-white rounded-xl shadow-lg p-6 text-center transition-all duration-300">
+                        <div class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-4 border-blue-100">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/32e8b698-84ae-4873-94ec-3faecaee3e6e.png" alt="Experienced English language teacher with professional attire and welcoming expression" class="w-full h-full object-cover" />
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Javohir Ismoilov</h3>
+                        <p class="text-blue-600 mb-4">Ingliz tili o'qituvchisi</p>
+                        <p class="text-gray-600">IELTS 8.5, 12 yillik tajriba</p>
+                    </div>
+
+                    <!-- Teacher 3 -->
+                    <div class="teacher-card bg-white rounded-xl shadow-lg p-6 text-center transition-all duration-300">
+                        <div class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-4 border-blue-100">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f1da6692-32b4-419d-b29e-b7fe6ac28c97.png" alt="Young IT instructor with modern style teaching programming and computer science" class="w-full h-full object-cover" />
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Dilshod Rahimov</h3>
+                        <p class="text-blue-600 mb-4">Dasturlash o'qituvchisi</p>
+                        <p class="text-gray-600">Full-stack developer, 8 yillik tajriba</p>
+                    </div>
+
+                    <!-- Teacher 4 -->
+                    <div class="teacher-card bg-white rounded-xl shadow-lg p-6 text-center transition-all duration-300">
+                        <div class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-4 border-blue-100">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5f29bcf6-8e5f-43f8-907e-5adb48e87fd6.png" alt="Science teacher with laboratory background and enthusiastic teaching approach" class="w-full h-full object-cover" />
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Nigora Yusupova</h3>
+                        <p class="text-blue-600 mb-4">Fizika o'qituvchisi</p>
+                        <p class="text-gray-600">PhD darajali, 10 yillik tajriba</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses & Pricing Section -->
+        <section id="courses" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">Kurslar va Narxlar</h2>
+                    <p class="text-xl text-gray-600">Har qanday darajadagi o'quvchilar uchun</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Course 1 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="gradient-bg text-white py-6 text-center">
+                            <h3 class="text-2xl font-bold">Matematika</h3>
+                            <div class="text-3xl font-bold mt-2">500,000 so'm</div>
+                            <p class="text-blue-100">oyiga</p>
+                        </div>
+                        <div class="p-6">
+                            <ul class="space-y-3 mb-6">
+                                <li class="flex items-center text-gray-700">
+                                    <i class="fas fa-check text-green-500 mr-3"></i>
+                                    Haftada 3 marta dars
+                                </li>
+                                <li class="flex items-center text-gray-700">
+                                    <i class="fas fa-check text-green-500 mr-3"></i>
+                                    Individual mashg'ulotlar
+                                </li>
+                                <li class="flex items-center text-gray-700">
+                                    <i class="fas fa-check text-green-500 mr-3"></i>
+                                    Test materiallari
+                                </li>
+                                <li class="flex items-center text-gray-700">
+                                    <i class="fas fa-check text-green-500 mr-3"></i>
+                                    24/7 konsultatsiya
+                                </li>
+                            </ul>
+                            <button onclick="openModal()" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                                Hoziroq Ro'yxatdan O'tish
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Course 2 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="bg-purple-700 text-white py-6 text-center">
+                            <h3 class="text-2xl font-bold">Ingliz Tili</h3>
+                            <div class="text-3xl font-bold mt-2">600,000 so'm</div>
+                            <p class="text-purple-200">oyiga</p>
+                        </div>
+                        <div class="p-6">
+                            <ul class="space-y-3 mb-6">
+                                <li class="flex items-center text-gray-700">
+                                    <i class="fas fa-check text-green-500 mr-3"></i>
+                                    Haftada 4 marta dars
+                                </li>
+                                <li class="flex items-center text-gray-700">
+                                    <i class="fas fa-check text-green-500 mr-3"></i>
+                                    Native speaker bilan mashg'ulot
+                                </li>
+                                <li class="flex items-center text-gray-700">
+                                    <i class="fas fa-check text-green-500 mr-3"></i>
+                                    IELTS tayyorlov
+                                </li>
+                                <li class="flex items-center text-gray-700">
+                                    <i class="fas fa-check text-green-500 mr-3"></i>
+                                    Speaking club
+                                </li>
+                            </ul>
+                            <button onclick="openModal()" class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition-colors">
+                                Hoziroq Ro'yxatdan O'tish
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Course 3 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="bg-green-600 text-white py-6 text-center">
+                            <h3 class="text-2xl font-bold">Dasturlash</h3>
+                            <div class="text-3xl font-bold mt-2">800,000 so'm</div>
+                            <p class="text-green-200">oyiga</p>
+                        </div>
+                        <div class="p-6">
+                            <ul class="space-y-3 mb-6">
+                                <li class="flex items-center text-gray-700">
+                                    <i class="fas fa-check text-green-500 mr-3"></i>
+                                    Haftada 5 marta dars
+                                </li>
+                                <li class="flex items-center text-gray-700">
+                                    <i class="fas fa-check text-green-500 mr-3"></i>
+                                    Real loyihalar
+                                </li>
+                                <li class="flex items-center text-gray-700">
+                                    <i class="fas fa-check text-green-500 mr-3"></i>
+                                    Mentorlik dasturi
+                                </li>
+                                <li class="flex items-center text-gray-700">
+                                    <i class="fas fa-check text-green-500 mr-3"></i>
+                                    Ishga joylashush yordami
+                                </li>
+                            </ul>
+                            <button onclick="openModal()" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition-colors">
+                                Hoziroq Ro'yxatdan O'tish
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-4xl font-bold text-gray-800 mb-6">Tuz Education Haqida</h2>
+                        <p class="text-lg text-gray-600 mb-6">
+                            2015-yildan beri ta'lim sohasida xizmet ko'rsatayotgan Tuz Education Center 
+                            yosh avlodni zamonaviy kasblarga tayyorlash va ularning kelajagini yoritish 
+                            uchun ishlaydi.
+                        </p>
+                        <p class="text-lg text-gray-600 mb-8">
+                            Bizning markazda 50 dan ortiq malakali o'qituvchilar, zamonaviy o'quv 
+                            dasturlari va qulay sharoitlar mavjud. Har yili 1000 dan ortiq o'quvchilar 
+                            bizning kurslarimizdan foydalanadi va muvaffaqiyatli natijalarga erishadi.
+                        </p>
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-blue-600">8+</div>
+                                <div class="text-gray-600">Yillik tajriba</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-blue-600">1000+</div>
+                                <div class="text-gray-600">Yillik o'quvchi</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-blue-600">50+</div>
+                                <div class="text-gray-600">O'qituvchi</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-blue-600">95%</div>
+                                <div class="text-gray-600">Muvaffaqiyat darajasi</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="rounded-2xl overflow-hidden shadow-2xl">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d675cc22-badd-42d4-a264-109ff210ec4b.png" alt="Modern education center interior with students studying in bright classrooms and collaborative spaces" class="w-full h-auto" />
+                        </div>
+                        <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-blue-600 rounded-2xl shadow-xl"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Graduates Section -->
+        <section id="graduates" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">Muvaffaqiyatli Bitiruvchilar</h2>
+                    <p class="text-xl text-gray-600">Bizning faxrimiz - sizning muvaffaqiyatingiz</p>
+                </div>
+
+                <div class="swiper graduatesSwiper">
+                    <div class="swiper-wrapper">
+                        <!-- Graduate 1 -->
+                        <div class="swiper-slide">
+                            <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                                <div class="w-24 h-24 mx-auto mb-6 rounded-full overflow-hidden">
+                                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/19a008db-14b3-4c54-986e-961160f8c1a7.png" alt="Successful graduate student wearing graduation cap and holding diploma with proud smile" class="w-full h-full object-cover" />
+                                </div>
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">Dilnoza Xakimova</h3>
+                                <p class="text-blue-600 mb-4">IELTS 8.0</p>
+                                <p class="text-gray-600">"Tuz Education sayesinde chet el universitetiga stipendiya oldim"</p>
+                            </div>
+                        </div>
+
+                        <!-- Graduate 2 -->
+                        <div class="swiper-slide">
+                            <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                                <div class="w-24 h-24 mx-auto mb-6 rounded-full overflow-hidden">
+                                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1c37d824-63b3-4d58-9a42-2960f3c41a16.png" alt="Young IT professional working on laptop in modern office environment" class="w-full h-full object-cover" />
+                                </div>
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">Javlon Bekchanov</h3>
+                                <p class="text-blue-600 mb-4">Full-stack Developer</p>
+                                <p class="text-gray-600">"6 oylik kursdan so'ng darhol ishga joylashdim. Rahmat!"</p>
+                            </div>
+                        </div>
+
+                        <!-- Graduate 3 -->
+                        <div class="swiper-slide">
+                            <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                                <div class="w-24 h-24 mx-auto mb-6 rounded-full overflow-hidden">
+                                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1353883d-248c-4dd9-9875-e70acf8aad0d.png" alt="University student studying abroad with campus background and happy expression" class="w-full h-full object-cover" />
+                                </div>
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">Nigina Raximova</h3>
+                                <p class="text-blue-600 mb-4">Matematika fakulteti</p>
+                                <p class="text-gray-600">"Matematika kursi mening imtihon natijalarimni sezilarli darajada yaxshiladi"</p>
+                            </div>
+                        </div>
+
+                        <!-- Graduate 4 -->
+                        <div class="swiper-slide">
+                            <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                                <div class="w-24 h-24 mx-auto mb-6 rounded-full overflow-hidden">
+                                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f1d7111d-a66a-4d0c-a713-54ca6642b200.png" alt="Science researcher in laboratory setting with test tubes and scientific equipment" class="w-full h-full object-cover" />
+                                </div>
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">Farxod Yusupov</h3>
+                                <p class="text-blue-600 mb-4">Fizika mutaxassisi</p>
+                                <p class="text-gray-600">"Fizika kursi mening ilmiy karyeramga katta yordam berdi"</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location Section -->
+        <section id="location" class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">Bizning Manzil</h2>
+                    <p class="text-xl text-gray-600">Qulay joylashuv va zamonaviy infratuzilma</p>
+                </div>
+
+                <div class="rounded-2xl overflow-hidden shadow-2xl">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2995.270333028209!2d69.2400153152877!3d41.33843097926858!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae8b9a5a1d5c5f%3A0x7a98a9a9a9a9a9a9!2sTashkent%2C%20Uzbekistan!5e0!3m2!1sen!2s!4v1644567890123!5m2!1sen!2s" 
+                        width="100%" 
+                        height="450" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-map-marker-alt text-blue-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Manzil</h3>
+                        <p class="text-gray-600">Toshkent shahar, Yunusobod tumani</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-clock text-blue-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Ish vaqti</h3>
+                        <p class="text-gray-600">Dushanba - Shanba<br>9:00 - 20:00</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-phone text-blue-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Telefon</h3>
+                        <p class="text-gray-600">+998 90 123 45 67<br>+998 71 234 56 78</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Register Form Section -->
+        <section class="py-20 gradient-bg">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl p-8">
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl font-bold text-gray-800">Kursga Ro'yxatdan O'tish</h2>
+                        <p class="text-gray-600">Hoziroq joy band qiling va chegirmalardan foydalaning</p>
+                    </div>
+                    
+                    <form id="registerForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 mb-2">Ismingiz</label>
+                                <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Telefon raqamingiz</label>
+                                <input type="tel" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="+998 __ ___ __ __">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-2">Kursni tanlang</label>
+                            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option>Matematika</option>
+                                <option>Ingliz tili</option>
+                                <option>Dasturlash</option>
+                                <option>Fizika</option>
+                                <option>Kimyo</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-2">Qo'shimcha xabaringiz</label>
+                            <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Sizning xabaringiz..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-blue-600 text-white py-4 rounded-lg text-lg font-semibold hover:bg-blue-700 transition-colors">
+                            Arizani Yuborish
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-blue-600 font-bold text-xl">
+                            TÜZ
+                        </div>
+                        <span class="ml-3 text-xl font-bold">Tuz Education</span>
+                    </div>
+                    <p class="text-gray-400">
+                        Kelajak avlodini tayyorlashda ishonchli hamkor
+                    </p>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Bizning Kurslar</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Matematika</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Ingliz tili</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Dasturlash</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Fizika</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Bog'lanish</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-blue-400 mr-3"></i>
+                            <span class="text-gray-400">+998 90 123 45 67</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-blue-400 mr-3"></i>
+                            <span class="text-gray-400">info@tuz.uz</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-blue-400 mr-3"></i>
+                            <span class="text-gray-400">Toshkent, Yunusobod</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Ijtimoiy Tarmoqlar</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-pink-600 rounded-full flex items-center justify-center hover:bg-pink-700 transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-blue-400 rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center hover:bg-red-700 transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-400">© 2024 Tuz Education Center. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify
